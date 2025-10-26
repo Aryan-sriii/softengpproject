@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up</title>
+  <style>
+    * { box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+    body {
+      background: linear-gradient(135deg, #43C6AC, #191654);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      background: #fff;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+      width: 350px;
+      text-align: center;
+    }
+
+    h2 { margin-bottom: 20px; color: #333; }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      background: #191654;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    button:hover { background: #0B0B45; }
+
+    a { color: #191654; text-decoration: none; }
+
+    .error {
+      color: red;
+      font-size: 13px;
+      margin-top: 5px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Create Account</h2>
+    <input type="text" id="fullname" placeholder="Full Name">
+    <input type="text" id="identifier" placeholder="Email or Phone Number">
+    <input type="password" id="password" placeholder="Password">
+    <input type="password" id="confirm" placeholder="Confirm Password">
+    <div id="error" class="error"></div>
+    <button onclick="validateSignup()">Sign Up</button>
+    <p>Already have an account? <a href="login.html">Login</a></p>
+  </div>
+
+  <script>
+    function validateSignup() {
+      const name = document.getElementById('fullname').value.trim();
+      const id = document.getElementById('identifier').value.trim();
+      const pass = document.getElementById('password').value.trim();
+      const confirm = document.getElementById('confirm').value.trim();
+      const error = document.getElementById('error');
+      error.textContent = '';
+
+      const emailRegex = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+      const phoneRegex = /^[0-9]{10}$/;
+
+      if (!name || !id || !pass || !confirm) {
+        error.textContent = "Please fill in all fields.";
+        return;
+      }
+
+      if (!(emailRegex.test(id) || phoneRegex.test(id))) {
+        error.textContent = "Enter a valid email or 10-digit phone number.";
+        return;
+      }
+
+      if (pass.length < 6) {
+        error.textContent = "Password must be at least 6 characters.";
+        return;
+      }
+
+      if (pass !== confirm) {
+        error.textContent = "Passwords do not match.";
+        return;
+      }
+
+      alert("Account created successfully (frontend only).");
+    }
+  </script>
+</body>
+</html>

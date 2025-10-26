@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en" class="">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NyayaVaani - Your Legal Voice Assistant</title>
+  <link rel="icon" href="https://nyayavaani.in.net/favicon.ico" type="image/x-icon" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary: '#1E3A8A',
+            accent: '#2563EB',
+            light: '#F3F4F6',
+            dark: '#111827'
+          }
+        }
+      }
+    }
+  </script>
+</head>
+
+<body class="bg-gradient-to-b from-light to-white text-gray-800 font-sans transition-colors duration-500">
+
+<!-- ==================== FULL-WIDTH NAVBAR ==================== -->
+<nav class="fixed top-0 left-0 w-full z-50 bg-white/70 dark:bg-gray-900/80 backdrop-blur-md shadow-sm">
+  <div class="w-full flex items-center justify-between px-4 md:px-8 lg:px-12 py-3">
+    <!-- Left side – Menu items -->
+    <ul class="hidden md:flex items-center space-x-6 text-sm lg:text-base">
+      <li><a href="#home" class="hover:text-accent transition text-gray-800 dark:text-white">Home</a></li>
+      <li><a href="#chat-interface" class="hover:text-accent transition text-gray-800 dark:text-white">Chatbot</a></li>
+      <li><a href="#features" class="hover:text-accent transition text-gray-800 dark:text-white">Features</a></li>
+      <li><a href="#technology" class="hover:text-accent transition text-gray-800 dark:text-white">Technology</a></li>
+      <li><a href="#languages" class="hover:text-accent transition text-gray-800 dark:text-white">Languages</a></li>
+      <li><a href="#upload-analyze" class="hover:text-accent transition text-gray-800 dark:text-white">Upload</a></li>
+      <li><a href="#callbot" class="hover:text-accent transition text-gray-800 dark:text-white">CallBot</a></li>
+      <li><a href="#contact" class="hover:text-accent transition text-gray-800 dark:text-white">Contact</a></li>
+      <li><a href="#" id="openAbout" class="hover:text-accent transition text-gray-800 dark:text-white">About Us</a></li>
+    </ul>
+
+    <!-- Right side – Buttons -->
+    <div class="flex items-center space-x-3">
+      <button id="openLogin" class="px-4 py-2 bg-accent text-white rounded-lg hover:bg-primary transition text-sm">
+        Login / Signup
+      </button>
+      <button id="darkModeToggle" class="px-3 py-1 rounded-lg bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 hover:bg-gray-300 dark:hover:bg-gray-600 transition text-sm">
+        Dark Mode
+      </button>
+    </div>
+
+    <!-- Mobile hamburger -->
+    <button id="mobileMenuBtn" class="md:hidden p-2">
+      <svg class="w-6 h-6 text-gray-800 dark:text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Mobile menu -->
+  <div id="mobileMenu" class="hidden md:hidden bg-white dark:bg-gray-800 shadow-lg">
+    <ul class="flex flex-col space-y-2 p-4 text-sm">
+      <li><a href="#home" class="block hover:text-accent transition text-gray-800 dark:text-white">Home</a></li>
+      <li><a href="#chat-interface" class="block hover:text-accent transition text-gray-800 dark:text-white">Chatbot</a></li>
+      <li><a href="#features" class="block hover:text-accent transition text-gray-800 dark:text-white">Features</a></li>
+      <li><a href="#technology" class="block hover:text-accent transition text-gray-800 dark:text-white">Technology</a></li>
+      <li><a href="#languages" class="block hover:text-accent transition text-gray-800 dark:text-white">Languages</a></li>
+      <li><a href="#upload-analyze" class="block hover:text-accent transition text-gray-800 dark:text-white">Upload</a></li>
+      <li><a href="#callbot" class="block hover:text-accent transition text-gray-800 dark:text-white">CallBot</a></li>
+      <li><a href="#contact" class="block hover:text-accent transition text-gray-800 dark:text-white">Contact</a></li>
+      <li><a href="#" id="openAboutMobile" class="block hover:text-accent transition text-gray-800 dark:text-white">About Us</a></li>
+    </ul>
+  </div>
+</nav>
+<!-- ========================================================== -->
+
+<!-- Hero -->
+<section id="home" class="pt-32 pb-20 text-center bg-gradient-to-r from-blue-50 via-indigo-50 to-white dark:from-gray-800 dark:to-gray-900 transition-colors duration-500">
+  <h2 class="text-5xl md:text-6xl font-extrabold mb-6 text-dark dark:text-white">Welcome to <span class="text-accent">NyayaVaani</span></h2>
+  <p class="text-xl mb-6 text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">Currently in testing phase</p>
+  <p class="text-lg max-w-2xl mx-auto text-gray-700 dark:text-gray-400">Empowering citizens with instant, voice and text-based access to legal guidance in their native languages.</p>
+</section>
+
+<!-- Features -->
+<section id="features" class="py-20 bg-white dark:bg-gray-900 transition-colors duration-500">
+  <div class="max-w-6xl mx-auto px-6 text-center">
+    <h3 class="text-4xl font-bold mb-12 text-dark dark:text-white">Why Choose NyayaVaani?</h3>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+      <div class="bg-white/80 dark:bg-gray-800/70 backdrop-blur-md p-6 rounded-2xl shadow-lg hover:scale-105 transition">
+        <h4 class="font-semibold text-xl mb-3 text-primary dark:text-white">Voice Support</h4>
+        <p class="text-gray-600 dark:text-gray-300">Call our AI bot for instant legal guidance in your language.</p>
+      </div>
+      <div class="bg-white/80 dark:bg-gray-800/70 backdrop-blur-md p-6 rounded-2xl shadow-lg hover:scale-105 transition">
+        <h4 class="font-semibold text-xl mb-3 text-primary dark:text-white">Legal Aid Locator</h4>
+        <p class="text-gray-600 dark:text-gray-300">Find nearby legal support services by entering your location.<br><span class="italic">Coming soon...</span></p>
+      </div>
+      <div class="bg-white/80 dark:bg-gray-800/70 backdrop-blur-md p-6 rounded-2xl shadow-lg hover:scale-105 transition">
+        <h4 class="font-semibold text-xl mb-3 text-primary dark:text-white">Multilingual</h4>
+        <p class="text-gray-600 dark:text-gray-300">Support for Hindi, English, and regional Indian languages.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Chat Interface -->
+<section id="chat-interface" class="py-20 bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-gray-800 dark:to-gray-900 transition-colors duration-500">
+  <h3 class="text-3xl font-bold text-center mb-8 text-dark dark:text-white">Ask a Legal Question</h3>
+  <div class="w-3/4 mx-auto p-6 bg-gradient-to-tr from-white/90 to-blue-50/60 dark:from-gray-700/70 dark:to-gray-800/50 backdrop-blur-md rounded-3xl shadow-2xl relative overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-r from-blue-100/20 via-white/10 to-indigo-100/20 animate-pulse rounded-3xl dark:from-gray-700/20 dark:to-gray-900/20"></div>
+    <div id="chat-log" class="relative mb-6 p-4 border border-white/30 rounded-2xl bg-white/50 dark:bg-gray-800/50 shadow-inner min-h-[200px] max-h-[400px] overflow-auto backdrop-blur-md text-gray-800 dark:text-gray-200"></div>
+    <div class="flex items-center gap-2 relative z-10">
+      <div class="relative flex-1">
+        <input type="text" id="question" class="w-full p-3 pr-32 border border-white/50 dark:border-gray-500 rounded-2xl focus:outline-none focus:ring-2 focus:ring-accent shadow-sm placeholder-gray-500 dark:placeholder-gray-400" placeholder="Type your question..." />
+        <div class="absolute top-1/2 right-3 transform -translate-y-1/2 flex gap-3 text-gray-500 dark:text-gray-300">
+          <label class="cursor-pointer hover:text-accent hover:scale-110 transition duration-300" title="Attach Media">
+            <input type="file" class="hidden" />
+            Attach
+          </label>
+          <button type="button" class="hover:text-accent hover:scale-110 transition duration-300" title="Pin Location">Location</button>
+          <button type="button" class="hover:text-accent hover:scale-110 transition duration-300 animate-pulse" title="Record Voice Note">Mic</button>
+        </div>
+      </div>
+      <button id="sendBtn" class="px-6 py-3 rounded-2xl bg-gradient-to-r from-accent to-primary text-white font-semibold shadow-lg hover:shadow-2xl hover:scale-105 transition-all duration-300 relative overflow-hidden">
+        <span class="relative z-10">Ask</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- Technology Section -->
+<section id="technology" class="py-20 bg-white dark:bg-gray-900 transition-colors duration-500">
+  <div class="max-w-6xl mx-auto px-6 text-center">
+    <h3 class="text-4xl font-bold mb-12 text-dark dark:text-white">Technology We Use</h3>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+      <div class="bg-white/80 dark:bg-gray-800/70 backdrop-blur-md p-6 rounded-2xl shadow-lg hover:scale-105 transition">
+        <h4 class="font-semibold text-xl mb-3 text-primary dark:text-white">AI & NLP</h4>
+        <p class="text-gray-600 dark:text-gray-300">Natural Language Processing to understand your questions accurately.</p>
+      </div>
+      <div class="bg-white/80 dark:bg-gray-800/70 backdrop-blur-md p-6 rounded-2xl shadow-lg hover:scale-105 transition">
+        <h4 class="font-semibold text-xl mb-3 text-primary dark:text-white">Cloud Infrastructure</h4>
+        <p class="text-gray-600 dark:text-gray-300">Reliable cloud servers to handle high-volume user requests.</p>
+      </div>
+      <div class="bg-white/80 dark:bg-gray-800/70 backdrop-blur-md p-6 rounded-2xl shadow-lg hover:scale-105 transition">
+        <h4 class="font-semibold text-xl mb-3 text-primary dark:text-white">Real-time Voice Processing</h4>
+        <p class="text-gray-600 dark:text-gray-300">Instant voice-to-text conversion and AI response for quick assistance.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Languages Section -->
+<section id="languages" class="py-20 bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-gray-800 dark:to-gray-900 transition-colors duration-500">
+  <div class="max-w-6xl mx-auto px-6 text-center">
+    <h3 class="text-4xl font-bold mb-12 text-dark dark:text-white">Supported Languages</h3>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-lg text-gray-700 dark:text-gray-200">
+      <div class="bg-white/80 dark:bg-gray-800/70 rounded-xl p-4 shadow-md hover:scale-105 transition">Hindi</div>
+      <div class="bg-white/80 dark:bg-gray-800/70 rounded-xl p-4 shadow-md hover:scale-105 transition">English</div>
+      <div class="bg-white/80 dark:bg-gray-800/70 rounded-xl p-4 shadow-md hover:scale-105 transition">Bengali</div>
+      <div class="bg-white/80 dark:bg-gray-800/70 rounded-xl p-4 shadow-md hover:scale-105 transition">Tamil</div>
+      <div class="bg-white/80 dark:bg-gray-800/70 rounded-xl p-4 shadow-md hover:scale-105 transition">Telugu</div>
+      <div class="bg-white/80 dark:bg-gray-800/70 rounded-xl p-4 shadow-md hover:scale-105 transition">Kannada</div>
+      <div class="bg-white/80 dark:bg-gray-800/70 rounded-xl p-4 shadow-md hover:scale-105 transition">Marathi</div>
+      <div class="bg-white/80 dark:bg-gray-800/70 rounded-xl p-4 shadow-md hover:scale-105 transition">Gujarati</div>
+    </div>
+  </div>
+</section>
+
+<!-- Upload & Analyze -->
+<section id="upload-analyze" class="py-20 bg-white dark:bg-gray-900 transition-colors duration-500">
+  <div class="max-w-5xl mx-auto px-6 text-center">
+    <h3 class="text-3xl font-bold mb-8 text-dark dark:text-white">Upload & Analyze Documents</h3>
+    <div class="bg-white/80 dark:bg-gray-800/70 backdrop-blur-md rounded-2xl shadow-xl p-8 flex flex-col items-center space-y-6">
+      <input type="file" class="file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:bg-gradient-to-r file:from-accent file:to-primary file:text-white hover:file:opacity-90 cursor-pointer" />
+      <button class="relative px-8 py-3 rounded-xl bg-gradient-to-r from-green-500 to-emerald-600 text-white font-semibold shadow-lg overflow-hidden group">
+        <span class="relative z-10">Analyze Now</span>
+        <span class="absolute inset-0 rounded-xl bg-green-400 opacity-0 group-hover:opacity-30 animate-ping"></span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- CallBot -->
+<section id="callbot" class="relative py-20 overflow-hidden">
+  <div class="absolute inset-0 z-0">
+    <img src="https://plus.unsplash.com/premium_photo-1754723960328-e518235b051d?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1332" alt="Background" class="w-full h-full object-cover" />
+    <div class="absolute inset-0 bg-gradient-to-r from-black/70 via-black/40 to-transparent"></div>
+  </div>
+  <div class="relative max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center z-10 text-white">
+    <div class="space-y-6">
+      <h3 class="text-4xl font-bold">Call Our AI Legal Assistant</h3>
+      <p class="text-lg">Connect instantly with our AI-powered CallBot for voice-based legal guidance in your preferred language.</p>
+      <button class="relative px-8 py-3 rounded-xl bg-gradient-to-r from-accent to-primary text-white font-semibold shadow-lg overflow-hidden group">
+        <span class="relative z-10">Start Call</span>
+        <span class="absolute inset-0 rounded-xl bg-blue-400 opacity-0 group-hover:opacity-40 animate-ping"></span>
+      </button>
+    </div>
+    <div class="flex justify-center relative z-10">
+      <div class="relative w-80 h-80 flex items-center justify-center">
+        <div class="absolute w-72 h-72 rounded-full bg-gradient-to-tr from-accent to-primary animate-ping"></div>
+        <div class="absolute w-60 h-60 rounded-full bg-white flex items-center justify-center shadow-xl overflow-hidden">
+          <img src="https://i.pinimg.com/736x/75/71/60/7571606e7f7acf87a35dcaf2ee9018b9.jpg" alt="India Map" class="w-full h-full object-contain" />
+        </div>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" class="absolute inset-0 w-full h-full">
+          <circle cx="175" cy="350" r="5" fill="#2563EB"><animate attributeName="r" values="5;10;5" dur="2s" repeatCount="indefinite" /></circle>
+          <circle cx="160" cy="300" r="5" fill="#1E3A8A"><animate attributeName="r" values="5;10;5" dur="3s" repeatCount="indefinite" /></circle>
+          <circle cx="190" cy="260" r="2" fill="#2563EB"><animate attributeName="r" values="5;10;5" dur="2.5s" repeatCount="indefinite" /></circle>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact" class="py-20 bg-white dark:bg-gray-900 transition-colors duration-500">
+  <div class="max-w-4xl mx-auto text-center">
+    <h3 class="text-3xl font-bold mb-4 text-dark dark:text-white">Need Help?</h3>
+    <p class="mb-6 text-lg text-gray-700 dark:text-gray-300">Email us at <span class="font-bold">nyayavaani.ai@gmail.com</span> or call <span class="font-bold text-accent dark:text-accent">+1-857-466-1956</span></p>
+    <p class="text-gray-500 dark:text-gray-400">Currently in testing phase</p>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="text-center p-6 bg-gradient-to-r from-primary to-accent text-white mt-10">
+  <p class="text-sm">© 2025 NyayaVaani. Empowering justice for all.</p>
+</footer>
+
+<!-- Login Modal -->
+<div id="loginModal" class="hidden fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-[1000]">
+  <div class="bg-white dark:bg-gray-800 p-8 rounded-2xl w-96 relative shadow-xl">
+    <button class="absolute top-3 right-3 text-gray-500 hover:text-gray-700 dark:text-gray-300" onclick="closeModals()">X</button>
+    <h2 class="text-2xl font-bold mb-4 text-center text-primary dark:text-white">Login</h2>
+    <input type="text" id="loginId" placeholder="Email or Phone Number" class="w-full mb-3 p-3 border rounded-lg focus:ring-2 focus:ring-accent" />
+    <input type="password" id="loginPass" placeholder="Password" class="w-full mb-3 p-3 border rounded-lg focus:ring-2 focus:ring-accent" />
+    <p id="loginError" class="text-red-500 text-sm mb-3"></p>
+    <button onclick="validateLogin()" class="w-full bg-accent text-white py-2 rounded-lg hover:bg-primary transition">Login</button>
+    <div class="my-4 flex items-center justify-center space-x-2">
+      <div class="h-[1px] bg-gray-300 dark:bg-gray-600 w-1/4"></div>
+      <span class="text-sm text-gray-500 dark:text-gray-400">or</span>
+      <div class="h-[1px] bg-gray-300 dark:bg-gray-600 w-1/4"></div>
+    </div>
+    <button onclick="googleSignIn()" class="w-full flex items-center justify-center gap-3 border border-gray-300 dark:border-gray-600 rounded-lg py-2 hover:bg-gray-100 dark:hover:bg-gray-700 transition">
+      <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google" class="w-5 h-5" />
+      <span class="text-gray-700 dark:text-gray-200 font-medium">Sign in with Google</span>
+    </button>
+    <div class="text-center mt-4 space-y-1">
+      <p><a href="#" class="text-accent hover:underline" onclick="openForgot()">Forgot Password?</a></p>
+      <p>Don't have an account? <a href="#" class="text-accent hover:underline" onclick="openSignup()">Sign Up</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- Signup Modal -->
+<div id="signupModal" class="hidden fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-[1000]">
+  <div class="bg-white dark:bg-gray-800 p-8 rounded-2xl w-96 relative shadow-xl">
+    <button class="absolute top-3 right-3 text-gray-500 hover:text-gray-700 dark:text-gray-300" onclick="closeModals()">X</button>
+    <h2 class="text-2xl font-bold mb-4 text-center text-primary dark:text-white">Create Account</h2>
+    <input type="text" id="signupName" placeholder="Full Name" class="w-full mb-3 p-3 border rounded-lg focus:ring-2 focus:ring-accent" />
+    <input type="text" id="signupId" placeholder="Email or Phone Number" class="w-full mb-3 p-3 border rounded-lg focus:ring-2 focus:ring-accent" />
+    <input type="password" id="signupPass" placeholder="Password" class="w-full mb-3 p-3 border rounded-lg focus:ring-2 focus:ring-accent" />
+    <input type="password" id="signupConfirm" placeholder="Confirm Password" class="w-full mb-3 p-3 border rounded-lg focus:ring-2 focus:ring-accent" />
+    <p id="signupError" class="text-red-500 text-sm mb-3"></p>
+    <button onclick="validateSignup()" class="w-full bg-accent text-white py-2 rounded-lg hover:bg-primary transition">Sign Up</button>
+    <div class="my-4 flex items-center justify-center space-x-2">
+      <div class="h-[1px] bg-gray-300 dark:bg-gray-600 w-1/4"></div>
+      <span class="text-sm text-gray-500 dark:text-gray-400">or</span>
+      <div class="h-[1px] bg-gray-300 dark:bg-gray-600 w-1/4"></div>
+    </div>
+    <button onclick="googleSignIn()" class="w-full flex items-center justify-center gap-3 border border-gray-300 dark:border-gray-600 rounded-lg py-2 hover:bg-gray-100 dark:hover:bg-gray-700 transition">
+      <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google" class="w-5 h-5" />
+      <span class="text-gray-700 dark:text-gray-200 font-medium">Sign up with Google</span>
+    </button>
+    <p class="text-center mt-3 text-sm">Already have an account? <a href="#" class="text-accent hover:underline" onclick="openLogin()">Login</a></p>
+  </div>
+</div>
+
+<!-- Forgot Password Modal -->
+<div id="forgotModal" class="hidden fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-[1000]">
+  <div class="bg-white dark:bg-gray-800 p-8 rounded-2xl w-96 relative shadow-xl">
+    <button class="absolute top-3 right-3 text-gray-500 hover:text-gray-700 dark:text-gray-300" onclick="closeModals()">X</button>
+    <h2 class="text-2xl font-bold mb-4 text-center text-primary dark:text-white">Forgot Password</h2>
+    <input type="text" id="forgotId" placeholder="Email or Phone Number" class="w-full mb-3 p-3 border rounded-lg focus:ring-2 focus:ring-accent" />
+    <p id="forgotError" class="text-red-500 text-sm mb-3"></p>
+    <button onclick="validateForgot()" class="w-full bg-accent text-white py-2 rounded-lg hover:bg-primary transition">Send Reset Link</button>
+    <p class="text-center mt-3 text-sm">Remembered? <a href="#" class="text-accent hover:underline" onclick="openLogin()">Login</a></p>
+  </div>
+</div>
+
+<!-- About Us Modal - 16:9 Ratio, Larger -->
+<div id="aboutModal" class="hidden fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-[1000] p-4">
+  <div class="bg-white dark:bg-gray-800 rounded-3xl shadow-2xl w-full max-w-4xl relative overflow-hidden" style="aspect-ratio: 16 / 9;">
+    <button class="absolute top-4 right-4 text-gray-500 hover:text-gray-700 dark:text-gray-300 z-10 text-2xl" onclick="closeModals()">X</button>
+    
+    <div class="flex flex-col md:flex-row h-full">
+      <!-- Left Side - Mission -->
+      <div class="w-full md:w-1/2 p-8 flex flex-col justify-center bg-gradient-to-br from-primary/10 to-accent/10 dark:from-gray-700/50 dark:to-gray-800/50">
+        <h2 class="text-3xl md:text-4xl font-bold mb-4 text-primary dark:text-white">About NyayaVaani</h2>
+        <p class="text-sm md:text-base text-gray-700 dark:text-gray-300 leading-relaxed">
+          NyayaVaani is a revolutionary AI-powered legal assistant designed to make justice accessible to every Indian citizen, in their native language. 
+          We combine cutting-edge AI, voice recognition, and secure data handling to provide instant, reliable legal guidance — anytime, anywhere.
+        </p>
+        <p class="text-sm md:text-base text-gray-700 dark:text-gray-300 mt-3 leading-relaxed">
+          Built by two passionate students, this project bridges the gap between complex legal systems and everyday people.
+        </p>
+      </div>
+
+      <!-- Right Side - Team -->
+      <div class="w-full md:w-1/2 p-8 flex flex-col justify-center space-y-8 bg-white dark:bg-gray-800">
+        <!-- Aryan -->
+        <div class="text-center">
+          <div class="w-24 h-24 mx-auto mb-3 rounded-full bg-gradient-to-tr from-accent to-primary flex items-center justify-center text-white text-3xl font-bold shadow-xl">
+            AS
+          </div>
+          <h3 class="font-bold text-lg text-gray-800 dark:text-white">Aryan Srivastava</h3>
+          <p class="text-sm text-accent font-medium">Co-Founder</p>
+          <p class="text-xs text-gray-600 dark:text-gray-400 mt-1">Graphical Designing • Backend Development</p>
+          <p class="text-xs text-gray-500 dark:text-gray-400 mt-2">B.Tech CSE (AIML) • 2nd Year</p>
+          <a href="https://github.com/Aryan-sriii" target="_blank" class="inline-flex items-center gap-1 text-xs text-accent hover:underline mt-2">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+            github.com/Aryan-sriii
+          </a>
+        </div>
+
+        <!-- Anushka -->
+        <div class="text-center">
+          <div class="w-24 h-24 mx-auto mb-3 rounded-full bg-gradient-to-tr from-pink-500 to-purple-600 flex items-center justify-center text-white text-3xl font-bold shadow-xl">
+            AV
+          </div>
+          <h3 class="font-bold text-lg text-gray-800 dark:text-white">Anushka Vajpayee</h3>
+          <p class="text-sm text-accent font-medium">Co-Founder</p>
+          <p class="text-xs text-gray-600 dark:text-gray-400 mt-1">Data Management • Security</p>
+          <p class="text-xs text-gray-500 dark:text-gray-400 mt-2">B.Tech CSE (AIML) • 2nd Year</p>
+          <a href="https://github.com/AV-016" target="_blank" class="inline-flex items-center gap-1 text-xs text-accent hover:underline mt-2">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+            github.com/AV-016
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- All JavaScript -->
+<script>
+  // Dark Mode
+  const darkModeToggle = document.getElementById('darkModeToggle');
+  darkModeToggle.addEventListener('click', () => {
+    document.documentElement.classList.toggle('dark');
+    darkModeToggle.textContent = document.documentElement.classList.contains('dark') ? 'Light Mode' : 'Dark Mode';
+  });
+
+  // Mobile Menu
+  const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+
+  // Modals
+  const loginModal = document.getElementById('loginModal');
+  const signupModal = document.getElementById('signupModal');
+  const forgotModal = document.getElementById('forgotModal');
+  const aboutModal = document.getElementById('aboutModal');
+
+  document.getElementById('openLogin').addEventListener('click', openLogin);
+  document.getElementById('openAbout').addEventListener('click', openAbout);
+  document.getElementById('openAboutMobile').addEventListener('click', openAbout);
+
+  function openLogin() { closeModals(); loginModal.classList.remove('hidden'); }
+  function openSignup() { closeModals(); signupModal.classList.remove('hidden'); }
+  function openForgot() { closeModals(); forgotModal.classList.remove('hidden'); }
+  function openAbout() { closeModals(); aboutModal.classList.remove('hidden'); }
+  function closeModals() {
+    [loginModal, signupModal, forgotModal, aboutModal].forEach(m => { if (m) m.classList.add('hidden'); });
+  }
+
+  // Validation
+  function validateLogin() {
+    const id = document.getElementById('loginId').value.trim();
+    const pass = document.getElementById('loginPass').value.trim();
+    const error = document.getElementById('loginError');
+    error.textContent = '';
+    const emailRegex = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+    const phoneRegex = /^[0-9]{10}$/;
+    if (!id || !pass) return error.textContent = "All fields required.";
+    if (!(emailRegex.test(id) || phoneRegex.test(id))) return error.textContent = "Invalid email or phone.";
+    alert("Login successful (frontend only).");
+    closeModals();
+  }
+
+  function validateSignup() {
+    const name = document.getElementById('signupName').value.trim();
+    const id = document.getElementById('signupId').value.trim();
+    const pass = document.getElementById('signupPass').value.trim();
+    const confirm = document.getElementById('signupConfirm').value.trim();
+    const error = document.getElementById('signupError');
+    error.textContent = '';
+    const emailRegex = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+    const phoneRegex = /^[0-9]{10}$/;
+    if (!name || !id || !pass || !confirm) return error.textContent = "All fields required.";
+    if (!(emailRegex.test(id) || phoneRegex.test(id))) return error.textContent = "Invalid email or phone.";
+    if (pass.length < 6) return error.textContent = "Password must be 6+ characters.";
+    if (pass !== confirm) return error.textContent = "Passwords do not match.";
+    alert("Account created (frontend only).");
+    closeModals();
+  }
+
+  function validateForgot() {
+    const id = document.getElementById('forgotId').value.trim();
+    const error = document.getElementById('forgotError');
+    error.textContent = '';
+    const emailRegex = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+    const phoneRegex = /^[0-9]{10}$/;
+    if (!id) return error.textContent = "Please enter email or phone.";
+    if (!(emailRegex.test(id) || phoneRegex.test(id))) return error.textContent = "Invalid email or phone.";
+    alert("Password reset link sent (frontend only).");
+    closeModals();
+  }
+
+  function googleSignIn() { alert("Google Sign-In coming soon!"); }
+</script>
+
+</body>
+</html>
